@@ -1,0 +1,23 @@
+# Core LangGraph multi-agent stack
+langgraph==1.2.7
+langgraph-checkpoint-postgres==3.1.0
+langchain-core==1.4.8
+langchain-groq==1.1.3
+langchain-mcp-adapters==0.3.0
+mcp==1.28.1
+
+# Postgres driver + pooling (checkpointer + auth schema)
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg-pool==3.3.1
+
+# Frontend
+streamlit==1.59.0
+extra-streamlit-components==0.1.81   # cookie-persistent login
+
+# Auth
+bcrypt==5.0.0
+
+# HTTP + config
+requests==2.34.2
+python-dotenv==1.2.2

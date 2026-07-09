@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(time ./langgraph_env3/Scripts/python.exe \"C:\\\\Users\\\\abhay\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\e--MULTI-AGENT-SYSTEM-WITH-MCP\\\\e5327b32-0f79-43ec-8875-907832aa14b1\\\\scratchpad\\\\test_agents.py\")",
+      "Bash(./langgraph_env3/Scripts/python.exe main.py)",
+      "Bash(./langgraph_env3/Scripts/python.exe -c \"import ast; ast.parse\\(open\\('frontend.py', encoding='utf-8'\\).read\\(\\)\\); print\\('syntax OK'\\)\")",
+      "Bash(timeout 20 ./langgraph_env3/Scripts/python.exe -m streamlit run frontend.py --server.headless true --server.port 8765)",
+      "Bash(./langgraph_env3/Scripts/python.exe \"C:\\\\Users\\\\abhay\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\e--MULTI-AGENT-SYSTEM-WITH-MCP\\\\e5327b32-0f79-43ec-8875-907832aa14b1\\\\scratchpad\\\\verify_fix1.py\")"
+    ]
+  }
+}
