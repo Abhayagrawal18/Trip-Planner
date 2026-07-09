@@ -1,4 +1,5 @@
 import os
+import sys
 import asyncio
 
 from dotenv import load_dotenv
@@ -11,18 +12,25 @@ AVIATION_STACK_API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
 PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
-AVIATION_SERVER_PYTHON = os.path.join(
-    PROJECT_ROOT,
-    "aviationstack-mcp",
-    ".venv",
-    "Scripts",
-    "python.exe",
+
+
+def _server_python(*path_parts):
+    """Interpreter used to launch a stdio MCP server.
+
+    Prefer the bundled per-server virtualenv interpreter when it exists (local
+    Windows dev). On a deploy host (e.g. Render/Linux) those Windows venv paths
+    don't exist, so fall back to the current interpreter — there the app, the
+    Aviationstack MCP package, and the weather server all share one environment.
+    """
+    candidate = os.path.join(PROJECT_ROOT, *path_parts)
+    return candidate if os.path.exists(candidate) else sys.executable
+
+
+AVIATION_SERVER_PYTHON = _server_python(
+    "aviationstack-mcp", ".venv", "Scripts", "python.exe"
 )
-WEATHER_SERVER_PYTHON = os.path.join(
-    PROJECT_ROOT,
-    "langgraph_env3",
-    "Scripts",
-    "python.exe",
+WEATHER_SERVER_PYTHON = _server_python(
+    "langgraph_env3", "Scripts", "python.exe"
 )
 WEATHER_SERVER_SCRIPT = os.path.join(PROJECT_ROOT, "custom_weather_mcp_server.py")
 
