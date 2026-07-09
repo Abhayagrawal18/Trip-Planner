@@ -429,9 +429,18 @@ with st.sidebar:
     st.markdown(f"<div class='sidebar-chip'>👤 <b>{user['username']}</b></div>",
                 unsafe_allow_html=True)
     if st.button("🚪  Logout", use_container_width=True):
+        # Revoke server-side sessions so a lingering/unsynced cookie can't re-auth.
         token = cookie_manager.get(auth.COOKIE_NAME)
-        auth.end_session(token)
-        cookie_manager.delete(auth.COOKIE_NAME, key="del_logout_cookie")
+        if token:
+            auth.end_session(token)
+        db.delete_user_sessions(user["id"])
+        # Best-effort cookie clear: the component's .delete() raises KeyError when the
+        # cookie isn't in its local dict, so guard it — session_state clear is what
+        # actually logs the user out for this session.
+        try:
+            cookie_manager.delete(auth.COOKIE_NAME, key="del_logout_cookie")
+        except KeyError:
+            pass
         st.session_state.pop("user", None)
         st.rerun()
 

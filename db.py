@@ -143,6 +143,12 @@ def delete_session(token_hash: str) -> None:
         cur.execute("DELETE FROM sessions WHERE token_hash = %s;", (token_hash,))
 
 
+def delete_user_sessions(user_id: int) -> None:
+    """Revoke ALL sessions for a user (robust logout / log out everywhere)."""
+    with _get_pool().connection() as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM sessions WHERE user_id = %s;", (user_id,))
+
+
 def delete_expired_sessions() -> None:
     """Housekeeping: drop expired sessions."""
     with _get_pool().connection() as conn, conn.cursor() as cur:
