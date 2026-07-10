@@ -10,7 +10,7 @@ import db
 from main import app
 
 st.set_page_config(
-    page_title="AI Travel Booking System",
+    page_title="AI Travel Planning System",
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -377,7 +377,7 @@ def render_auth_page():
              alt="airplane above clouds"/>
         <div class="hero-content">
             <div class="hero-badge">✦ Multi-Agent AI System</div>
-            <div class="hero-title">✈️ AI Travel Booking System</div>
+            <div class="hero-title">✈️ AI Travel Planning System</div>
             <div class="hero-sub">Sign in to plan trips with flights, hotels, weather and a full itinerary.</div>
         </div>
     </div>
@@ -464,7 +464,7 @@ st.markdown("""
          alt="airplane above clouds"/>
     <div class="hero-content">
         <div class="hero-badge">✦ Multi-Agent AI System</div>
-        <div class="hero-title">✈️ AI Travel Booking System</div>
+        <div class="hero-title">✈️ AI Travel Planning System</div>
         <div class="hero-sub">Four specialized agents work together — searching flights, hotels, building an itinerary, and delivering your perfect trip plan.</div>
     </div>
 </div>
